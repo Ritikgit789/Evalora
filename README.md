@@ -2,7 +2,7 @@
 
 **Evalora** is an AI-powered handwritten exam & workbook grader for teachers, tutors, and coaching institutes. Upload a Question Paper PDF and a student's Handwritten Answer Sheet PDF to automatically locate every answer, grade strictly against your marking scheme, and review everything side-by-side.
 
-![Evalora Upload Dashboard](docs/screenshots/dashboard.png)
+![Evalora Upload Dashboard](tests/docs/screenshots/dashboard.png)
 
 ---
 
@@ -24,7 +24,7 @@
 * **1-Click Parent Report & CSV Export:** Generate a WhatsApp-ready parent summary (score, strengths, needs practice) or download a full `.csv` report.
 * **Guardrails & Checksum Caching:** Prompt-injection detection, `0 <= marks <= max_marks` clamping, low-confidence flagging (`< 70%`), and SQLite PDF checksum caching.
 
-![Evalora Side-by-Side Grading](docs/screenshots/results.png)
+![Evalora Side-by-Side Grading](tests/docs/screenshots/results.png)
 
 ---
 
