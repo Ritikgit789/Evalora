@@ -1,11 +1,13 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from backend.routers import upload, extract, evaluate
+from backend.db.connection import init_db
 
 from fastapi.staticfiles import StaticFiles
 import os
 
 app = FastAPI(title="VedaAI Assessment API")
+init_db()
 
 os.makedirs("uploads", exist_ok=True)
 app.mount("/uploads", StaticFiles(directory="uploads"), name="uploads")

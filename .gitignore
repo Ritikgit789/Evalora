@@ -1,0 +1,26 @@
+# Environments
+.env
+.env.*
+.venv
+venv/
+ENV/
+veda/
+env.bak/
+venv.bak/
+
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Next.js / Node
+node_modules/
+.next/
+out/
+build/
+.DS_Store
+
+# Temporary files
+backend/uploads/
+uploads/
+copy_assets.py

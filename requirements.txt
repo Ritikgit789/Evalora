@@ -1,0 +1,9 @@
+fastapi
+uvicorn
+python-multipart
+pymupdf
+pytesseract
+pillow
+google-generativeai
+pydantic
+python-dotenv
