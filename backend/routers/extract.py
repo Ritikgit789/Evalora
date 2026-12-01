@@ -2,7 +2,7 @@ from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel
 import os
 from backend.pdf.question_parser import question_parser
-from backend.pdf.utils import generate_pdf_checksum
+from backend.pdf.utils import generate_pdf_checksum, extract_answer_key_by_question, attach_rubrics
 from backend.db.queries import get_cached_questions, save_cached_questions
 
 router = APIRouter()
@@ -50,6 +50,11 @@ async def extract_questions(request: ExtractRequest):
         qp_checksum = generate_pdf_checksum(qp_path)
         cached_qs = get_cached_questions(qp_checksum)
         if cached_qs is not None:
+            if cached_qs and not any("answer_key" in q for q in cached_qs):
+                ak_map = extract_answer_key_by_question(qp_path)
+                if ak_map:
+                    cached_qs = attach_rubrics(cached_qs, ak_map)
+                    save_cached_questions(qp_checksum, cached_qs)
             print(f"Cache HIT for checksum {qp_checksum[:12]}... ({len(cached_qs)} questions)")
             return {
                 "message": "Questions extracted successfully (cached)",
@@ -87,8 +92,10 @@ async def extract_questions(request: ExtractRequest):
 
         print(f"Total questions ready: {len(questions)}")
         if questions:
+            ak_map = extract_answer_key_by_question(qp_path, ans_key_page)
+            questions = attach_rubrics(questions, ak_map)
             save_cached_questions(qp_checksum, questions)
-            print(f"Cached {len(questions)} questions in DB for checksum {qp_checksum[:12]}...")
+            print(f"Cached {len(questions)} questions (with {len(ak_map)} answer keys) in DB for checksum {qp_checksum[:12]}...")
 
         return {
             "message": "Questions extracted successfully",

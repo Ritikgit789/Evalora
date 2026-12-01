@@ -1,0 +1,29 @@
+{
+  "runs": 3,
+  "extract_latency_s": {
+    "first_run": 2.093,
+    "cached_avg": 2.06,
+    "cached_flags": [
+      true,
+      true,
+      true
+    ]
+  },
+  "evaluate_latency_s": {
+    "p50": 12.982,
+    "p55": 13.541,
+    "p95": 18.014,
+    "mean": 14.731
+  },
+  "end_to_end_latency_s": {
+    "p50": 17.117,
+    "p55": 17.691,
+    "p95": 22.281
+  },
+  "guardrails": {
+    "total_questions": 19,
+    "schema_and_bounds_valid_pct": 100.0,
+    "answer_located_pct": 94.7
+  },
+  "accuracy": {}
+}
